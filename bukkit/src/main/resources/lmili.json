@@ -1,0 +1,10 @@
+{
+  "id": "granny.pl3xmap",
+  "name": "${name}",
+  "publisher": "granny",
+  "version": "${version}",
+  "type": "plugin",
+  "trust": "LOCAL",
+  "mainClass": "${group}.Pl3xMapBukkit",
+  "dependencies": []
+}
