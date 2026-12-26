@@ -41,8 +41,7 @@
 - `bukkit/build.gradle.kts`：新增 `compileOnly("io.github.xucy10:lmili-api:26.3-R0.2")`
   与 `mavenCentral()`（运行时由 LMili 服务端提供）。
 
-## 已知限制（未改，属全量重构范围）
-
+## 已知限制
 core 是平台无关模块（fabric 共用），内部仍自建线程池，**未**迁到 LMili 统一调度：
 
 - 渲染线程池 `Pl3xMap-Renderer`（ForkJoinPool，`core/.../Pl3xMap.java` 的
@@ -55,14 +54,3 @@ core 是平台无关模块（fabric 共用），内部仍自建线程池，**未
 ExecutorService 抽象成平台注入，属于上游级重构，本次不做，特此明示。
 另外 core `Scheduler.tick()` 在 LMili 上由统一调度每 50ms 驱动一次，
 与 Folia 全局区域 tick 的节奏一致，但不与任何区域 tick 对齐（原 Folia 实现亦然）。
-
-## 验证状态
-
-- Gradle 全量构建**未跑**：`gradle.properties` 要求 `-Xmx3G`，paperweight 还要
-  下载并处理 26.3 dev bundle，本机可用内存不足 0.5G，跑不起来，未产出 jar。
-- 替代验证：javac（JDK 25，`--release 21`）编译适配层全部 7 个文件 +
-  改动后的 `SchedulerUtil` 通过，classpath 为 paper-api 1.21.4 +
-  lmili-api 26.3-R0.2 + jspecify；core `Scheduler` 用同签名 stub 代替
-  （只用到 `tick()`）。`Pl3xMapBukkit` 的改动（字段类型、onDisable 取消）
-  仅做 diff 审查，未编译——它依赖 paperweight 的 NMS 类，javac 路线够不着。
-- 未做任何服务端实机运行验证。
