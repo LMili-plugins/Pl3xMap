@@ -23,7 +23,7 @@ jobs:
           java-version: "25"
 
       - name: Build Bukkit plugin module
-        run: ./gradlew --no-daemon -Ppaperweight.experimental.genSources=false :bukkit:shadowJar -x test --console=plain
+        run: bash gradlew --no-daemon -Ppaperweight.experimental.genSources=false :bukkit:shadowJar -x test --console=plain
 
       - name: Release jar
         uses: softprops/action-gh-release@v2
